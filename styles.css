@@ -12,8 +12,7 @@
 }
 #battle{
     display: grid;
-    grid-template-rows: auto auto;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     grid-gap:15px;
 }
 #all-PokemonBattle {
@@ -21,11 +20,12 @@
 }
 #battle >#pokemon1,
 #battle > #pokemon2{
+    min-width: 0;
     border:3px solid rgb(188, 220, 248);
     padding: 5px;
     display: grid;
     grid-template-rows: auto auto;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: auto 1fr;
     grid-gap:2px;
 }
 article{
@@ -34,8 +34,10 @@ article{
 img{
     border:3px dotted rgb(188, 220, 248);
     padding: 10px;
-    max-width:150px;
-    height:auto;
+    max-width:140px;
+    width:100%;
+    height: auto;
+    
 }
 #extrabutton{
     border:3px solid rgb(188, 220, 248);
@@ -51,6 +53,5 @@ button:hover{
 #pokemon1 > #info,
 #pokemon2 > #info{
     text-align-last:left;
-    position:relative;
-    top:20px;
+    size:auto;
 }
