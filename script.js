@@ -1,16 +1,11 @@
 async function fetchData(pokemon){
     try{
         const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemon.value}`);
-        const errors = document.getElementById("errors");
         if (!response.ok) {
-            info = document.createElement("p");
-            info.innerHTML = `No Pokemon named ${pokemon.value}`;
-            errors.appendChild(info);
+            throw Error("Invalid Name")
         }
         else if (pokemon.value == "") {
-            info = document.createElement("p");
-            info.innerHTML = "Cannot have empty value";
-            errors.appendChild(info);
+            throw Error("Empty Value")
         }
         const data = await response.json();
         const len_stat = data.stats.length;
@@ -25,24 +20,44 @@ async function fetchData(pokemon){
             type_list.push(data.types[i].type.name)
         }
         let types = type_list.map(type => `${type}`).join(",");
-        return {name:data.name, types:types, total:total_stat, img:img};
+        let desc = {name:data.name, types:types, total:total_stat, img:img}
+        console.log(desc)
+        return desc;
     }catch (error){
+        const errors = document.getElementById("errors");
+        console.log(error.name)
+        if (error.message == "Invalid Name"){
+            info = document.createElement("p");
+            info.innerHTML = `No Pokemon named ${pokemon.value}`;
+            errors.appendChild(info);
+        }
+        else if (error.message == "Empty Value"){
+            info = document.createElement("p");
+            info.innerHTML = `Cannot have empty value.`;
+            errors.appendChild(info);
+        }
+        else if (error instanceof TypeError) {
+            info = document.createElement("p");
+            info.innerHTML = `Failed request for ${pokemon.value}`
+            errors.appendChild(info);
+        }
         console.error(error);
     }
 }
 async function addBattle(battle){
     try{
         const all = document.getElementById("all-PokemonBattle");
-        const pokemon1 = await fetchData(document.querySelector('#Pokemon1'));
-        const pokemon2 = await fetchData(document.querySelector('#Pokemon2'));
         const errors = document.getElementById("errors");
-        if (pokemon1.name == pokemon2.name) {
+        const one = document.querySelector('#Pokemon1').value.trim().toLowerCase()
+        const two = document.querySelector('#Pokemon2').value.trim().toLowerCase()
+        if ((one==two) && (one != "" && two != "") ) {
             error = document.createElement("p");
-            error.innerHTML = `Cannot have two of ${pokemon1.name}`;
+            error.innerHTML = `Cannot have two of same pokemon!`;
             errors.appendChild(error);
             throw error;
-            
         }
+        const pokemon1 = await fetchData(document.querySelector('#Pokemon1'));
+        const pokemon2 = await fetchData(document.querySelector('#Pokemon2'));
         if (pokemon1.total>pokemon2.total){
             battle.innerHTML = `<h1>${pokemon1.name} wins!</h1$>`;
         }
@@ -90,6 +105,7 @@ async function addBattle(battle){
             info2.querySelector("h2").style.color = "green";
         }
         updateBattle();
+        console.log(battle)
     }catch(error) {
         console.error(error);
     }
