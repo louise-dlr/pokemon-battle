@@ -31,67 +31,86 @@ async function fetchData(pokemon){
     }
 }
 async function addBattle(battle){
-    const all = document.getElementById("all-PokemonBattle");
-    const pokemon1 = await fetchData(document.querySelector('#Pokemon1'));
-    const pokemon2 = await fetchData(document.querySelector('#Pokemon2'));
-    fight = document.createElement("div");
-    fight.id = "battle";
-    info1 = document.createElement("section");
-    info1.id = "pokemon1";
-    info2 = document.createElement("section");
-    info2.id = "pokemon2";
-    if (pokemon1.total>pokemon2.total){
-        battle.innerHTML = `<h1>${pokemon1.name} wins!</h1$>`;
-        info1.innerHTML = `
-        <img src=${pokemon1.img} alt="${pokemon1.name} default">
-        <h2 style="color:green;">${pokemon1.name}</h2>
-        <p>${pokemon1.types}</p>
-        <p>Total stats:${pokemon1.total}</p>
-        </section>`;
-        info2.innerHTML = `
-        <img src=${pokemon2.img} alt="${pokemon2.name} default">
-        <h2>${pokemon2.name}</h2>
-        <p>${pokemon2.types}</p>
-        <p>Total stats: ${pokemon2.total}</p>`; 
+    try{
+        const all = document.getElementById("all-PokemonBattle");
+        const pokemon1 = await fetchData(document.querySelector('#Pokemon1'));
+        const pokemon2 = await fetchData(document.querySelector('#Pokemon2'));
+        const errors = document.getElementById("errors");
+        if (pokemon1.name == pokemon2.name) {
+            error = document.createElement("p");
+            error.innerHTML = `Cannot have two of ${pokemon1.name}`;
+            errors.appendChild(error);
+            throw error;
+            
+        }
+        fight = document.createElement("div");
+        fight.id = "battle";
+        info1 = document.createElement("section");
+        info1.id = "pokemon1";
+        info2 = document.createElement("section");
+        info2.id = "pokemon2";
+        if (pokemon1.total>pokemon2.total){
+            battle.innerHTML = `<h1>${pokemon1.name} wins!</h1$>`;
+            info1.innerHTML = `
+            <img src=${pokemon1.img} alt="${pokemon1.name} default">
+            <div id="info"><h2 style="color:green;">${pokemon1.name}</h2>
+            <p>${pokemon1.types}</p>
+            <p>Total stats:${pokemon1.total}</p></div>`;
+            info2.innerHTML = `
+            <img src=${pokemon2.img} alt="${pokemon2.name} default">
+            <div id="info">
+            <h2>${pokemon2.name}</h2>
+            <p>${pokemon2.types}</p>
+            <p>Total stats: ${pokemon2.total}</p>
+            </div>`; 
 
-     }
-    else if (pokemon1.total<pokemon2.total){
-        battle.innerHTML = `<h1>${pokemon2.name} wins!</h1>`;
-        info1.innerHTML = `
-        <img src=${pokemon1.img} alt="${pokemon1.name} default">
-        <h2>${pokemon1.name}</h2>
-        <p>${pokemon1.types}</p>
-        <p>Total stats:${pokemon1.total}</p>
-        </section>`;
-        info2.innerHTML = `
-        <img src=${pokemon2.img} alt="${pokemon2.name} default">
-        <h2 style="color:green;">${pokemon2.name}</h2>
-        <p>${pokemon2.types}</p>
-        <p>Total stats: ${pokemon2.total}</p>`; 
+        }
+        else if (pokemon1.total<pokemon2.total){
+            battle.innerHTML = `<h1>${pokemon2.name} wins!</h1>`;
+            info1.innerHTML = `
+            <img src=${pokemon1.img} alt="${pokemon1.name} default">
+            <div id="info">
+            <h2>${pokemon1.name}</h2>
+            <p>${pokemon1.types}</p>
+            <p>Total stats:${pokemon1.total}</p>
+            </div>`;
+            info2.innerHTML = `
+            <img src=${pokemon2.img} alt="${pokemon2.name} default">
+            <div id="info">
+            <h2 style="color:green;">${pokemon2.name}</h2>
+            <p>${pokemon2.types}</p>
+            <p>Total stats: ${pokemon2.total}</p>
+            </div>`; 
+        }
+        else{
+            battle.innerHTML = `<h1>It's a tie!</h1>`
+            info1.innerHTML = `
+            <img src=${pokemon1.img} alt="${pokemon1.name} default">
+            <div id="info">
+            <h2>${pokemon1.name}</h2>
+            <p>${pokemon1.types}</p>
+            <p>Total stats:${pokemon1.total}</p>
+            </div>>`;
+            info2.innerHTML = `
+            <img src=${pokemon2.img} alt="${pokemon2.name} default">
+            <div id="info">
+            <h2>${pokemon2.name}</h2>
+            <p>${pokemon2.types}</p>
+            <p>Total stats: ${pokemon2.total}</p>
+            </div>`; 
+        }
+        fight.appendChild(info1);
+        fight.appendChild(info2);
+        battle.appendChild(fight);
+        remove = document.createElement("button");
+        remove.setAttribute("id","remove");
+        remove.innerHTML = "Remove";
+        battle.appendChild(remove);
+        all.appendChild(battle);
+        updateBattle();
+    }catch(error) {
+        console.error(error);
     }
-    else{
-        battle.innerHTML = `<h1>It's a tie!</h1>`
-        info1.innerHTML = `
-        <img src=${pokemon1.img} alt="${pokemon1.name} default">
-        <h2>${pokemon1.name}</h2>
-        <p>${pokemon1.types}</p>
-        <p>Total stats:${pokemon1.total}</p>
-        </section>`;
-        info2.innerHTML = `
-        <img src=${pokemon2.img} alt="${pokemon2.name} default">
-        <h2>${pokemon2.name}</h2>
-        <p>${pokemon2.types}</p>
-        <p>Total stats: ${pokemon2.total}</p>`; 
-    }
-    fight.appendChild(info1);
-    fight.appendChild(info2);
-    battle.appendChild(fight);
-    remove = document.createElement("button");
-    remove.setAttribute("id","remove");
-    remove.innerHTML = "Remove";
-    battle.appendChild(remove);
-    all.appendChild(battle);
-    updateBattle();
 }
 async function updateBattle(){
     const articleCount = document.querySelectorAll("article").length;

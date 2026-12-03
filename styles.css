@@ -23,11 +23,18 @@
 #battle > #pokemon2{
     border:3px solid rgb(188, 220, 248);
     padding: 5px;
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: 1fr 1fr;
+    grid-gap:2px;
+}
+article{
+    border:3px solid rgb(188, 220, 248);
 }
 img{
     border:3px dotted rgb(188, 220, 248);
     padding: 10px;
-    max-width:100px;
+    max-width:150px;
     height:auto;
 }
 #extrabutton{
@@ -40,4 +47,10 @@ body {
 }
 button:hover{
     background-color:rgb(169, 183, 196);
+}
+#pokemon1 > #info,
+#pokemon2 > #info{
+    text-align-last:left;
+    position:relative;
+    top:20px;
 }
